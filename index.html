@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小学校教員向け 生成AI活用研修</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: 研修計画の静的な時間軸を、より探求しやすいテーマ別の構造（「知る」「使う」「広げる」「安全に使う」）に再設計しました。ユーザーが関心のあるトピックに直接アクセスできるよう、タブ形式のナビゲーションを採用。各セクションでは、インタラクティブなカードやチャートを用いて情報を提示し、受動的な閲覧から能動的な学習体験へと転換させることを目指します。この構造は、ユーザーが自身のペースで内容を消化し、研修全体の流れを直感的に理解するのに役立ちます。 -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: 研修の時間配分 -> Goal: 構成を視覚的に伝える -> Viz/Presentation: ドーナツチャート -> Interaction: ホバーで詳細表示 -> Justification: 各パートの比重を瞬時に理解できるため -> Library/Method: Chart.js
+        - Report Info: AIのできること、具体的な課題例 -> Goal: 具体例を分かりやすく提示する -> Viz/Presentation: インタラクティブカード -> Interaction: クリックで詳細情報を表示 -> Justification: 情報を段階的に開示し、ユーザーの興味を引きつけ、過度な情報量を避けるため -> Library/Method: HTML/CSS/JS
+        - Report Info: 安全利用の注意点 -> Goal: 重要な情報を強調し、記憶しやすくする -> Viz/Presentation: アイコン付きの箇条書きカード -> Interaction: なし（静的表示） -> Justification: 最も重要な安全指針を明確かつ簡潔に伝えるため -> Library/Method: HTML/CSS/Tailwind
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #4A4A4A;
+        }
+        .tab-active {
+            border-bottom-color: #D4A373;
+            color: #D4A373;
+            font-weight: 600;
+        }
+        .content-card {
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .content-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        ul.list-disc li {
+            margin-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-6xl">
+        <header class="text-center mb-8 md:mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-[#3A3A3A] mb-2">小学校教員向け 生成AI活用研修</h1>
+            <p class="text-md md:text-lg text-gray-600">AIの可能性を「知る」「使う」「広げる」</p>
+        </header>
+
+        <nav class="flex justify-center border-b-2 border-gray-200 mb-8">
+            <button class="tab-btn px-4 sm:px-6 py-3 text-sm sm:text-base border-b-4 border-transparent transition-colors duration-300 tab-active" data-tab="know">知る</button>
+            <button class="tab-btn px-4 sm:px-6 py-3 text-sm sm:text-base border-b-4 border-transparent transition-colors duration-300" data-tab="use">使う</button>
+            <button class="tab-btn px-4 sm:px-6 py-3 text-sm sm:text-base border-b-4 border-transparent transition-colors duration-300" data-tab="expand">広げる</button>
+            <button class="tab-btn px-4 sm:px-6 py-3 text-sm sm:text-base border-b-4 border-transparent transition-colors duration-300" data-tab="safety">安全に使う</button>
+        </nav>
+
+        <main>
+            <section id="know" class="tab-content space-y-8">
+                <div class="bg-white/80 backdrop-blur-sm p-6 rounded-xl shadow-sm border border-gray-200/50">
+                    <h2 class="text-2xl font-bold text-[#D4A373] mb-4">【第1部】 AIを知る・触れる (60分)</h2>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        このセクションでは、生成AIがどのようなもので、現在どのようなことが可能になっているのかを学びます。文章作成だけでなく、画像や音楽の生成といった創造的な側面に触れることで、AI技術の広がりと可能性を体感し、まずは純粋な興味関心からAIに親しむことを目指します。
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-4">
+                        <div class="content-card bg-white p-5 rounded-lg border border-gray-200/80">
+                            <h3 class="font-semibold text-lg mb-2 text-gray-800">生成AIの世界を体験</h3>
+                            <p class="text-gray-600">Gemini（テキスト）、NotebookLM（ドキュメント）、Suno AI（音楽）など、多様なサービスのデモンストレーションを通じて、AIができることの幅広さを実感します。</p>
+                        </div>
+                        <div class="content-card bg-white p-5 rounded-lg border border-gray-200/80">
+                            <h3 class="font-semibold text-lg mb-2 text-gray-800">活用事例の共有</h3>
+                            <p class="text-gray-600">個人的な生活や、これまでの仕事の中でAIを活用した経験をチャットや座談会形式で共有し、具体的な利用イメージを膨らませます。</p>
+                         </div>
+                         <div class="content-card bg-white p-5 rounded-lg border border-gray-200/80">
+                            <h3 class="font-semibold text-lg mb-2 text-gray-800">アイデアのグループワーク</h3>
+                            <p class="text-gray-600">「どんな仕事をAIに任せたいか？」「授業がもっと楽しくなるAIの使い方は？」といったテーマで、アイデアを出し合います。</p>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-xl border border-gray-200/50">
+                            <h3 class="font-bold text-lg mb-4 text-[#3A3A3A]">様々な生成AIサービス</h3>
+                            <ul class="space-y-3">
+                                <li>
+                                    <a href="https://gemini.google.com/" target="_blank" class="text-blue-600 hover:text-blue-800 hover:underline">Gemini</a>
+                                    <p class="text-sm text-gray-600">対話による文章生成、プログラミング、情報要約、画像解析、Googleサービスとの連携など</p>
+                                </li>
+                                <li>
+                                    <a href="https://notebooklm.google.com/" target="_blank" class="text-blue-600 hover:text-blue-800 hover:underline">NotebookLM</a>
+                                    <p class="text-sm text-gray-600">アップロードした資料（PDFなど）を分析・要約し、資料に基づいた対話やQ&Aを行う</p>
+                                </li>
+                                <li>
+                                    <a href="https://www.suno.ai/" target="_blank" class="text-blue-600 hover:text-blue-800 hover:underline">Suno AI</a>
+                                    <p class="text-sm text-gray-600">テキストから歌を含む音楽を生成、オリジナルの楽曲作成</p>
+                                </li>
+                                <li>
+                                    <a href="https://www.midjourney.com/" target="_blank" class="text-blue-600 hover:text-blue-800 hover:underline">Midjourney</a>
+                                    <p class="text-sm text-gray-600">高品質でアーティスティックな画像を生成</p>
+                                </li>
+                                <li>
+                                    <a href="https://www.runwayml.com/" target="_blank" class="text-blue-600 hover:text-blue-800 hover:underline">RunwayML</a>
+                                    <p class="text-sm text-gray-600">テキストから動画を生成、動画の編集やスタイルの変更を行う</p>
+                                </li>
+                                <li>
+                                    <a href="https://www.notion.so/ja-jp/product/ai" target="_blank" class="text-blue-600 hover:text-blue-800 hover:underline">Notion AI</a>
+                                    <p class="text-sm text-gray-600">ドキュメント作成やタスク管理ツールに統合された文章生成AI</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="use" class="tab-content hidden space-y-8">
+                 <div class="bg-white/80 backdrop-blur-sm p-6 rounded-xl shadow-sm border border-gray-200/50">
+                    <h2 class="text-2xl font-bold text-[#D4A373] mb-4">【第2部-前半】 実際にAIを使ってみよう (20分)</h2>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        ここでは、参加者一人ひとりが自身の業務に関連する具体的な課題を設定し、実際にGeminiを使って解決策を探るハンズオンを行います。テキストベースの対話を通じて、AIを実務のパートナーとして活用する第一歩を踏み出します。
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="content-card bg-white p-5 rounded-lg border border-gray-200/80 text-center">
+                        <div class="text-4xl mb-3">📄</div>
+                        <h3 class="font-semibold text-lg mb-2 text-gray-800">校務での活用例</h3>
+                        <ul class="list-disc text-left text-sm text-gray-600 space-y-2 mt-4">
+                            <li>保護者向けに、会議の議事録を要約して分かりやすくする。</li>
+                            <li>学級通信に載せる文章のひな形を作成する。</li>
+                            <li>健康診断のお知らせを、特定の児童向けに優しい言葉遣いで書き換える。</li>
+                            <li>校長先生への報告書を作成するための構成案を考える。</li>
+                            <li>職員会議で議題をリストアップし、それぞれの要点をまとめる。</li>
+                            <li>研修会で発表するためのスライドの原稿を作成する。</li>
+                            <li>新任の先生向けの業務マニュアルを、Q&A形式で作成する。</li>
+                            <li>児童の欠席連絡メールに返信する文章を作成する。</li>
+                            <li>保護者からのクレーム対応の文章を、丁寧で適切な言葉遣いで作成する。</li>
+                            <li>学校行事の計画書を、タイムスケジュールを含めて作成する。</li>
+                        </ul>
+                    </div>
+                    <div class="content-card bg-white p-5 rounded-lg border border-gray-200/80 text-center">
+                        <div class="text-4xl mb-3">➗</div>
+                        <h3 class="font-semibold text-lg mb-2 text-gray-800">授業での活用例</h3>
+                        <ul class="list-disc text-left text-sm text-gray-600 space-y-2 mt-4">
+                            <li>算数の文章問題を、児童の興味を引くテーマ（例：ゲーム、アニメ）で作成する。</li>
+                            <li>国語の授業で、ある物語の続きや別のエンディングを考えてもらう。</li>
+                            <li>社会の歴史学習で、偉人の業績を箇条書きでまとめる。</li>
+                            <li>理科の実験レポートの考察のヒントを、児童向けに分かりやすく作成する。</li>
+                            <li>道徳の授業で使う資料として、特定のテーマに関する偉人の名言をリストアップする。</li>
+                            <li>総合的な学習の時間で、地域の特色を調べるための質問リストを作成する。</li>
+                            <li>体育の授業で、新しい遊びのルールを児童と一緒に考える。</li>
+                            <li>音楽の授業で、特定の作曲家について児童に分かりやすく説明する文章を作成する。</li>
+                            <li>家庭科の授業で、食材の栄養素に関するクイズを作成する。</li>
+                            <li>外国語活動で、簡単な自己紹介の例文をいくつか作成する。</li>
+                        </ul>
+                    </div>
+                    <div class="content-card bg-white p-5 rounded-lg border border-gray-200/80 text-center">
+                        <div class="text-4xl mb-3">🚌</div>
+                        <h3 class="font-semibold text-lg mb-2 text-gray-800">生活指導での活用例</h3>
+                        <ul class="list-disc text-left text-sm text-gray-600 space-y-2 mt-4">
+                            <li>遠足のしおりに載せる「班長へのメッセージ」の草案を作成する。</li>
+                            <li>給食指導の際に使える、食に関する豆知識をいくつかリストアップする。</li>
+                            <li>掃除の時間に使える、モチベーションが上がる声かけの言葉を考える。</li>
+                            <li>いじめ問題に関するクラス討議の導入部分の文章を作成する。</li>
+                            <li>登下校のルールを児童に注意喚起するための文章を、詩や歌にして作成する。</li>
+                            <li>休み時間の遊び方に関するトラブル解決のヒントを箇条書きでまとめる。</li>
+                            <li>学級会の議題を考える際、児童から出たアイデアをグループ分けして整理する。</li>
+                            <li>不登校の児童への手紙を、心を込めた優しい文章で作成する。</li>
+                            <li>席替えのルールを公平に決めるためのアイデアをいくつか提案してもらう。</li>
+                            <li>児童会選挙のポスターに載せる、キャッチーなスローガンを考える。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="expand" class="tab-content hidden space-y-8">
+                 <div class="bg-white/80 backdrop-blur-sm p-6 rounded-xl shadow-sm border border-gray-200/50">
+                    <h2 class="text-2xl font-bold text-[#D4A373] mb-4">【第2部-中盤】 より効率的な、発展的な使い方 (20分)</h2>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        AI活用の幅をさらに広げるため、Geminiの拡張機能や他のGoogleサービスとの連携方法を学びます。これにより、情報収集、アイデア整理、事務作業の自動化など、より高度で効率的なAIの活用法を習得します。
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Deep Research 機能 -->
+                    <div class="content-card bg-white p-5 rounded-lg border border-gray-200/80 text-center">
+                        <div class="text-4xl mb-3">🔍</div>
+                        <h3 class="font-bold text-lg mb-2 text-[#3A3A3A]">Deep Research機能</h3>
+                        <div>
+                            <h4 class="font-semibold text-md text-gray-800">できること</h4>
+                            <p class="text-gray-600 text-sm mb-2">
+                                特定のトピックについて、複数のウェブサイトや論文から情報を効率的に収集し、要点をまとめて提示します。
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-md text-gray-800">使い方</h4>
+                            <p class="text-gray-600 text-sm">
+                                「日本の江戸時代の教育制度について、複数の情報源から調べて要約してください。」のように指示します。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Canvas 機能 -->
+                    <div class="content-card bg-white p-5 rounded-lg border border-gray-200/80 text-center">
+                        <div class="text-4xl mb-3">🎨</div>
+                        <h3 class="font-bold text-lg mb-2 text-[#3A3A3A]">Canvas機能</h3>
+                        <div>
+                            <h4 class="font-semibold text-md text-gray-800">できること</h4>
+                            <p class="text-gray-600 text-sm mb-2">
+                                アイデアを視覚的に整理するツールです。授業の構成をマインドマップ形式で整理したり、グループ活動のブレインストーミングを補助したりする際に役立ちます。
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-md text-gray-800">使い方</h4>
+                            <p class="text-gray-600 text-sm">
+                                「マインドマップを作成して。」や「○○に関するブレインストーミングをしよう。」のように指示することで、インタラクティブなキャンバスが生成されます。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- スプレッドシート連携 -->
+                    <div class="content-card bg-white p-5 rounded-lg border border-gray-200/80 text-center">
+                        <div class="text-4xl mb-3">📊</div>
+                        <h3 class="font-bold text-lg mb-2 text-[#3A3A3A]">スプレッドシート連携</h3>
+                        <div>
+                            <h4 class="font-semibold text-md text-gray-800">できること</h4>
+                            <p class="text-gray-600 text-sm mb-2">
+                                スプレッドシートを組み合わせることで、データの分析や処理を自動化します。アンケートの自由記述欄を分析したり、特定の条件に合うリストを抽出したりします。
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-md text-gray-800">使い方</h4>
+                            <p class="text-gray-600 text-sm">
+                                スプレッドシートのURLを貼り付けて、「このシートのデータを分析して。」や「特定の条件に合うものを抽出して。」と指示します。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- ドキュメント連携 -->
+                    <div class="content-card bg-white p-5 rounded-lg border border-gray-200/80 text-center">
+                        <div class="text-4xl mb-3">📝</div>
+                        <h3 class="font-bold text-lg mb-2 text-[#3A3A3A]">ドキュメント連携</h3>
+                        <div>
+                            <h4 class="font-semibold text-md text-gray-800">できること</h4>
+                            <p class="text-gray-600 text-sm mb-2">
+                                文書作成のサポートを行います。長い文章の要約、表現の添削、新しい文章の生成など、文書業務を効率化します。
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-md text-gray-800">使い方</h4>
+                            <p class="text-gray-600 text-sm">
+                                ドキュメントのURLを貼り付けて、「このドキュメントを要約してください。」や「この文章をもっと優しい表現に直してください。」と指示します。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="safety" class="tab-content hidden space-y-8">
+                <div class="bg-white/80 backdrop-blur-sm p-6 rounded-xl shadow-sm border border-gray-200/50">
+                    <h2 class="text-2xl font-bold text-[#D4A373] mb-4">【第2部-終盤】 AIを安全に使うための注意点 (10分)</h2>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        AIは強力なツールですが、その利用には適切な理解と注意が不可欠です。教育現場でAIを責任を持って活用するために、倫理、セキュリティ、情報の正確性に関する重要なポイントを確認します。
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white p-5 rounded-lg border border-red-200/80 flex items-start space-x-4">
+                        <span class="text-2xl mt-1">🛡️</span>
+                        <div>
+                            <h3 class="font-semibold text-lg mb-1 text-red-800">個人情報とプライバシー</h3>
+                            <p class="text-gray-600 text-sm">児童・生徒の個人情報（氏名、成績など）は絶対に入力しない。プライバシー保護を最優先に考えます。</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-lg border border-yellow-200/80 flex items-start space-x-4">
+                        <span class="text-2xl mt-1">✅</span>
+                        <div>
+                            <h3 class="font-semibold text-lg mb-1 text-yellow-800">ファクトチェックの徹底</h3>
+                            <p class="text-gray-600 text-sm">AIが生成した情報は、必ずしも正確とは限りません。必ず信頼できる情報源で事実確認（ファクトチェック）を行います。</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-lg border border-blue-200/80 flex items-start space-x-4">
+                        <span class="text-2xl mt-1">©️</span>
+                        <div>
+                            <h3 class="font-semibold text-lg mb-1 text-blue-800">著作権とバイアス</h3>
+                            <p class="text-gray-600 text-sm">生成物の著作権の扱いに注意し、AIが持つ可能性のある偏見（バイアス）を理解した上で利用します。</p>
+                        </div>
+                    </div>
+                     <div class="bg-white p-5 rounded-lg border border-green-200/80 flex items-start space-x-4">
+                        <span class="text-2xl mt-1">🤝</span>
+                        <div>
+                            <h3 class="font-semibold text-lg mb-1 text-green-800">AIは「パートナー」</h3>
+                            <p class="text-gray-600 text-sm">AIはあくまで業務を支援するツールです。最終的な教育的判断や責任は、常に教員自身が持ちます。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-12 pt-8 border-t border-gray-200">
+            <p class="text-gray-500">この研修を通じて、AIを信頼できるパートナーとして日々の業務に活かしていきましょう。</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const contents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(item => item.classList.remove('tab-active'));
+                    tab.classList.add('tab-active');
+
+                    const target = tab.getAttribute('data-tab');
+                    contents.forEach(content => {
+                        if (content.id === target) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // チャートは削除されたため、関連するJavaScriptコードも削除
+        });
+    </script>
+</body>
+</html>
